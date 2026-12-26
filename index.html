@@ -1,0 +1,765 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>קוראים בכיף</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Noto+Sans+Hebrew:wght@500;700;800&display=swap">
+<style>
+/* Layout concept: a sticker-style trail. Chunky outlined cards with hard offset shadows,
+   one bright color per vowel stage, giant niqqud text as the hero of every screen. */
+:root{
+  --bg:#E4F3FF; --surface:#FFFFFF; --ink:#1D2B4F; --muted:#586788; --line:#1D2B4F; --shade:#1D2B4F;
+  --sun:#FFC83D; --sun-soft:#FFF1C2;
+  --mint:#2FC4A0; --mint-soft:#D0F6EB;
+  --berry:#FF7092; --berry-soft:#FFDCE5;
+  --sky:#5BA8FF; --sky-soft:#D4E8FF;
+  --lilac:#A98BFF; --lilac-soft:#E7DEFF;
+  --peach:#FF9F5B; --peach-soft:#FFE3CF;
+  --lime:#9ADB4F; --lime-soft:#E6F7C9;
+  --teal:#26C6DA; --teal-soft:#CDF3F7;
+  --on-accent:#1D2B4F; --good:#2E9E4F; --good-soft:#D6F5DE; --bad:#E5484D; --bad-soft:#FFDADB;
+  --gold:#F2A100; --empty:#B9C5DD;
+  --font-ui:'Secular One','Noto Sans Hebrew',system-ui,sans-serif;
+  --font-read:'Noto Sans Hebrew','Arial Hebrew',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1A35; --surface:#1A2748; --ink:#F1F4FF; --muted:#A9B6D8; --line:#6C80B8; --shade:#070D20;
+    --sun-soft:#4B3F12; --mint-soft:#0F3F37; --berry-soft:#4F1F2C; --sky-soft:#1B3A66; --lilac-soft:#38285F;
+    --peach-soft:#55311B; --lime-soft:#34471A; --teal-soft:#123F46;
+    --good-soft:#12402A; --bad-soft:#4D1E22; --empty:#42527F; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1A35; --surface:#1A2748; --ink:#F1F4FF; --muted:#A9B6D8; --line:#6C80B8; --shade:#070D20;
+  --sun-soft:#4B3F12; --mint-soft:#0F3F37; --berry-soft:#4F1F2C; --sky-soft:#1B3A66; --lilac-soft:#38285F;
+  --peach-soft:#55311B; --lime-soft:#34471A; --teal-soft:#123F46;
+  --good-soft:#12402A; --bad-soft:#4D1E22; --empty:#42527F; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink); direction:rtl;
+  font-family:var(--font-ui); font-size:17px; line-height:1.4;
+  padding-block:12px 40px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#app{max-width:560px;margin-inline:auto;display:flex;flex-direction:column;gap:18px}
+.st-a,.st-m{--c:var(--sun);--c-soft:var(--sun-soft)}
+.st-i{--c:var(--mint);--c-soft:var(--mint-soft)}
+.st-o{--c:var(--berry);--c-soft:var(--berry-soft)}
+.st-e{--c:var(--sky);--c-soft:var(--sky-soft)}
+.st-s{--c:var(--lilac);--c-soft:var(--lilac-soft)}
+.st-u{--c:var(--peach);--c-soft:var(--peach-soft)}
+.st-v{--c:var(--lime);--c-soft:var(--lime-soft)}
+.st-h{--c:var(--teal);--c-soft:var(--teal-soft)}
+
+/* top bars */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.top h1{margin:0;font-size:clamp(1.9rem,8vw,2.5rem);font-weight:400;line-height:1.1;text-wrap:balance}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border:3px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:0 3px 0 var(--shade);white-space:nowrap}
+.pill b{color:var(--gold);font-weight:400}
+.lead{margin:-6px 0 0;color:var(--muted);font-family:var(--font-read);font-weight:500}
+
+/* stage cards on the map */
+.stage{background:var(--surface);border:3px solid var(--line);border-radius:26px;box-shadow:0 6px 0 var(--shade);padding:16px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center}
+.sample{grid-row:1;width:92px;height:92px;border-radius:50%;background:var(--c);color:var(--on-accent);border:3px solid var(--line);display:grid;place-items:center;font-family:var(--font-read);font-weight:800;font-size:3.4rem;line-height:1;padding-top:6px}
+.info{min-width:0}
+.info h2{margin:0;font-size:1.45rem;font-weight:400;line-height:1.2}
+.info p{margin:2px 0 0;color:var(--muted);font-family:var(--font-read);font-weight:500;font-size:.95rem}
+.levels{grid-column:1 / -1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:8px}
+.lvl{grid-column:span 2}
+.lvl:nth-child(n+4){grid-column:span 3}
+.lvl{background:var(--c-soft);border:3px solid var(--line);border-radius:18px;padding:10px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 4px 0 var(--shade);transition:transform .12s;min-width:0}
+.lvl:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shade)}
+.lvl .ln{font-family:var(--font-read);font-weight:800;font-size:.98rem}
+.lvl .sub{font-family:var(--font-read);font-size:.74rem;color:var(--muted);font-weight:500}
+.stars{letter-spacing:2px;font-size:1.1rem;color:var(--gold);direction:ltr}
+.stars i{font-style:normal}.stars .no{color:var(--empty)}
+
+
+/* motivation: pet, streak, album, stickers */
+.pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.pet{background:var(--surface);border:3px solid var(--line);border-radius:26px;box-shadow:0 6px 0 var(--shade);padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.pet-e{width:96px;height:96px;border-radius:50%;background:var(--sun-soft);border:3px solid var(--line);font-size:3.4rem;line-height:1;display:grid;place-items:center;box-shadow:0 4px 0 var(--shade)}
+.pet-e:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shade)}
+.pet-info{min-width:0}
+.pet-info h2{margin:0;font-size:1.3rem;font-weight:400}
+.pet-info p{margin:2px 0 8px;font-family:var(--font-read);font-weight:500;font-size:.95rem;color:var(--muted)}
+.pet-info p.small{margin:6px 0 0;font-size:.85rem}
+.meter{height:16px;border-radius:99px;border:3px solid var(--line);background:var(--empty);overflow:hidden}
+.meter span{display:block;height:100%;background:var(--sun)}
+.album-btn{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;font-size:1.3rem;padding:14px 20px;border:3px solid var(--line);border-radius:22px;background:var(--lilac);color:var(--on-accent);box-shadow:0 5px 0 var(--shade)}
+.album-btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--shade)}
+.album-btn b{font-weight:400;background:var(--surface);color:var(--ink);border:3px solid var(--line);border-radius:999px;padding:2px 14px;font-size:1.05rem}
+.alt{margin:0;flex:1;font-size:1.7rem;font-weight:400;line-height:1.1}
+.asec{background:var(--surface);border:3px solid var(--line);border-radius:24px;box-shadow:0 5px 0 var(--shade);padding:14px}
+.asec h2{margin:0 0 12px;font-size:1.25rem;font-weight:400;display:flex;justify-content:space-between;gap:8px}
+.asec h2 span{color:var(--muted);font-family:var(--font-read);font-weight:700;font-size:1rem}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:0;padding:8px 4px 4px;border:3px dashed var(--empty);border-radius:18px;min-width:0}
+.cell.got{border:3px solid var(--line);background:var(--c-soft);box-shadow:0 3px 0 var(--shade)}
+.cell .ce{font-size:2.3rem;line-height:1.3}
+.cell .ce.lock{filter:grayscale(1);opacity:.25}
+.cell .cw{font-family:var(--font-read);font-weight:800;font-size:.98rem;line-height:1.6;color:var(--ink);max-width:100%;overflow-wrap:anywhere}
+.stickers{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.stk{font-size:2.8rem;width:76px;height:76px;display:grid;place-items:center;border:3px solid var(--line);border-radius:20px;background:var(--c-soft);box-shadow:0 4px 0 var(--shade)}
+.grow{display:flex;align-items:center;gap:14px;background:var(--sun-soft);border:3px solid var(--line);border-radius:22px;padding:10px 18px}
+.grow span{font-size:3.2rem;line-height:1}
+.grow p{margin:0;font-family:var(--font-ui);font-size:1.25rem}
+.speak.big{width:96px;height:96px}
+.speak.big svg{width:44px;height:44px}
+.opts.one{grid-template-columns:1fr}
+.opt.wd{font-family:var(--font-read);font-weight:800;font-size:clamp(2rem,9vw,2.8rem);line-height:1.5;padding:4px 0}
+
+/* play screen */
+.bar{display:flex;align-items:center;gap:12px}
+.back{width:48px;height:48px;border-radius:50%;border:3px solid var(--line);background:var(--surface);box-shadow:0 3px 0 var(--shade);font-size:1.5rem;line-height:1;flex:none}
+.dots{flex:1;display:flex;gap:5px;min-width:0}
+.dots span{flex:1;height:12px;border-radius:99px;background:var(--empty);border:2px solid var(--line)}
+.dots span.done{background:var(--c)}
+.dots span.now{background:var(--c-soft)}
+.card{background:var(--surface);border:3px solid var(--line);border-radius:30px;box-shadow:0 7px 0 var(--shade);padding:22px 16px 20px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;min-height:360px;justify-content:center}
+.say{margin:0;font-family:var(--font-read);font-weight:700;color:var(--muted);font-size:1.05rem}
+.audio-only{display:none}
+:root[data-audio="1"] .audio-only{display:block}
+.pic{font-size:clamp(4rem,22vw,6rem);line-height:1}
+.read{font-family:var(--font-read);font-weight:800;line-height:1.5;font-size:clamp(3.4rem,17vw,5.6rem)}
+.read.sm{font-size:clamp(2.6rem,13vw,4rem)}
+.pp{border-radius:14px;cursor:pointer;padding:0 2px;transition:background .15s}
+.pp:hover{background:var(--c-soft)}
+.pp.hl{background:var(--c)}
+.parts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;direction:rtl}
+.chip{font-family:var(--font-read);font-weight:800;font-size:clamp(3rem,15vw,4.8rem);line-height:1.5;padding:0 18px;border-radius:22px;border:3px solid var(--line);background:var(--surface);transition:opacity .2s, background .2s}
+.chip.on{background:var(--c);color:var(--on-accent);box-shadow:0 5px 0 var(--shade)}
+.chip.off{opacity:.45}
+.chip.sm{font-size:2.1rem;padding:0 14px;border-radius:16px;background:var(--c-soft);opacity:1;box-shadow:0 3px 0 var(--shade)}
+.merged{padding:0 22px;border-radius:26px;background:var(--c-soft);border:3px solid var(--line)}
+.btn{font-family:var(--font-ui);font-size:1.3rem;padding:12px 28px;border-radius:999px;border:3px solid var(--line);background:var(--c);color:var(--on-accent);box-shadow:0 5px 0 var(--shade);min-height:52px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--shade)}
+.btn.ghost{background:var(--surface);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.speak{width:56px;height:56px;border-radius:50%;border:3px solid var(--line);background:var(--c-soft);box-shadow:0 4px 0 var(--shade);display:inline-grid;place-items:center}
+.speak svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.needs-audio{display:none}
+:root[data-audio="1"] .needs-audio{display:inline-grid}
+
+/* slots and tiles */
+.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;direction:rtl}
+.slot{min-width:84px;min-height:84px;padding:0 14px;border:3px dashed var(--line);border-radius:20px;display:grid;place-items:center;font-family:var(--font-read);font-weight:800;font-size:2.6rem;line-height:1.5}
+.slot.full{border-style:solid;background:var(--c);color:var(--on-accent)}
+.bank{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;direction:rtl}
+.tile{font-family:var(--font-read);font-weight:800;font-size:2.4rem;line-height:1.5;padding:0 20px;min-width:84px;border:3px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:0 5px 0 var(--shade)}
+.tile:active{transform:translateY(3px);box-shadow:0 2px 0 var(--shade)}
+.tile[disabled]{opacity:.2;box-shadow:none;transform:none}
+.words{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;direction:rtl}
+.wtile{font-family:var(--font-read);font-weight:800;font-size:clamp(2.2rem,10vw,3.2rem);line-height:1.5;padding:0 16px;border:3px solid var(--line);border-radius:20px;background:var(--c-soft);box-shadow:0 4px 0 var(--shade)}
+.wtile.hit{background:var(--c)}
+
+/* picture and syllable options */
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+.opt{font-size:clamp(2.6rem,14vw,3.8rem);line-height:1;padding:16px 0;border:3px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:0 5px 0 var(--shade)}
+.opt.syl{font-family:var(--font-read);font-weight:800;font-size:clamp(2.6rem,13vw,3.6rem);line-height:1.5;padding:6px 0}
+.opt.bad{background:var(--bad-soft);opacity:.55}
+.opt.good{background:var(--good-soft);border-color:var(--good)}
+.cheer{min-height:1.6em;font-size:1.5rem;color:var(--good);margin:0}
+.nudge{color:var(--bad)}
+
+/* results */
+.big-stars{display:flex;gap:10px;justify-content:center;direction:ltr}
+.big-stars svg{width:78px;height:78px}
+.big-stars .on{fill:var(--sun);stroke:var(--line);stroke-width:2.5;stroke-linejoin:round}
+.big-stars .off{fill:var(--empty);stroke:var(--line);stroke-width:2.5;stroke-linejoin:round;opacity:.6}
+.card h2{margin:0;font-weight:400;font-size:2rem;line-height:1.2}
+
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.confetti i{position:absolute;top:-20px;width:11px;height:16px;border-radius:3px}
+
+@media (prefers-reduced-motion:no-preference){
+  .shake{animation:shake .35s}
+  @keyframes shake{20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+  .pop{animation:pop .35s}
+  @keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+  .confetti i{animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+}
+@media (max-width:460px){
+  .levels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lvl,.lvl:nth-child(n+4){grid-column:auto}
+  .lvl:last-child{grid-column:1 / -1}
+}
+@media (max-width:380px){
+  .stage{grid-template-columns:1fr;justify-items:start}
+  .stage .levels{justify-self:stretch}
+  .sample{width:76px;height:76px;font-size:2.8rem}
+}
+</style>
+
+<div id="app" dir="rtl" lang="he"></div>
+
+<script>
+/*DATA*/
+const W=(t,e,p)=>({t,e,p:p.split('|')});
+const L=s=>s.split(',');
+const STAGES=[
+ {id:'a',sample:'אַ',name:'פַּתַח וְקָמָץ',hint:'פתח וקמץ נשמעים אותו דבר: "אַ"',
+  words:[
+   W('אַבָּא','👨','אַ|בָּא'),W('סַבָּא','👴','סַ|בָּא'),W('גָּמָל','🐪','גָּ|מָל'),W('חַלָּה','🍞','חַ|לָּה'),
+   W('מַפָּה','🗺️','מַ|פָּה'),W('דָּג','🐟','דָּ|ג'),W('יָד','✋','יָ|ד'),
+   W('גַּל','🌊','גַּ|ל'),W('סַל','🧺','סַ|ל'),W('אַף','👃','אַ|ף'),
+   W('פַּח','🗑️','פַּ|ח'),W('כַּף','🥄','כַּ|ף'),W('חָלָב','🥛','חָ|לָב'),W('נָחָשׁ','🐍','נָ|חָשׁ'),
+   W('פָּרָה','🐄','פָּ|רָה'),W('נָהָר','🏞️','נָ|הָר'),W('פָּנָס','🔦','פָּ|נָס'),W('סָלָט','🥗','סָ|לָט')],
+  phrases:L('אַבָּא בָּא,סַבָּא בָּא,הַדָּג שָׁם,הַגָּמָל שָׁם,הַחַלָּה שָׁם,הַמַּפָּה שָׁם,הַכַּף שָׁם,הַפַּח שָׁם,חָלָב שָׁם,הַנָּחָשׁ שָׁם,הַפָּרָה שָׁם,הַנָּהָר שָׁם,הַפָּנָס שָׁם,הַסָּלָט שָׁם'),
+  sentences:L('אַבָּא בָּא שָׁם,סַבָּא בָּא שָׁם,הַגָּמָל בָּא שָׁם,הַנָּחָשׁ בָּא שָׁם,הַפָּרָה בָּאָה שָׁם,הַחַלָּה בַּסַּל,הַכַּף בַּסַּל,הַדָּג בַּסַּל')},
+ {id:'i',sample:'אִ',name:'חִירִיק',hint:'חיריק נשמע "אִי"',
+  words:[
+   W('אִמָּא','👩','אִ|מָּא'),W('סִיר','🍲','סִי|ר'),W('פִּיל','🐘','פִּי|ל'),W('מִטָּה','🛏️','מִ|טָּה'),
+   W('שִׁיר','🎵','שִׁי|ר'),W('תִּיק','🎒','תִּי|ק'),W('מִיץ','🧃','מִי|ץ'),W('פִּיצָה','🍕','פִּי|צָה'),
+   W('גִּיטָרָה','🎸','גִּי|טָ|רָה'),W('סִירָה','⛵','סִי|רָה'),W('אִילָן','🌳','אִי|לָן'),
+   W('שִׁנַּיִם','🦷','שִׁ|נַּ|יִם'),W('מִילָה','💬','מִי|לָה'),W('קִיוִי','🥝','קִי|וִי')],
+  phrases:L('אִמָּא בָּאָה,אִמָּא שָׁם,הַפִּיל שָׁם,הַתִּיק שָׁם,הַסִּיר שָׁם,הַמִּטָּה שָׁם,הַפִּיצָה שָׁם,הַסִּירָה שָׁם,הָאִילָן שָׁם,הַגִּיטָרָה שָׁם,הַמִּיץ שָׁם,הַשִּׁנַּיִם שָׁם,הַמִּילָה שָׁם,הַקִּיוִי שָׁם'),
+  sentences:L('אִמָּא שָׁרָה שִׁיר,אִמָּא בָּאָה שָׁם,הַפִּיל בָּא שָׁם,הַפִּיצָה בַּסַּל,אִמָּא בָּאָה עִם הַתִּיק,הַתִּיק עַל הַמִּטָּה')},
+ {id:'o',sample:'אוֹ',name:'חוֹלָם',hint:'חולם נשמע "אוֹ"',
+  words:[
+   W('דּוֹב','🐻','דּוֹ|ב'),W('סוֹס','🐴','סוֹ|ס'),W('כּוֹס','🥤','כּוֹ|ס'),W('חוֹל','🏖️','חוֹ|ל'),
+   W('כּוֹכָב','⭐','כּוֹ|כָב'),W('לִימוֹן','🍋','לִי|מוֹן'),W('גּוֹל','🥅','גּוֹ|ל'),W('רוֹבּוֹט','🤖','רוֹ|בּוֹט'),
+   W('אוֹפַנַּיִם','🚲','אוֹ|פַ|נַּיִם'),W('שׁוֹקוֹלָד','🍫','שׁוֹ|קוֹ|לָד'),W('תּוֹף','🥁','תּוֹ|ף'),
+   W('שׁוֹר','🐂','שׁוֹ|ר'),W('קוֹף','🐒','קוֹ|ף'),W('אוֹטוֹ','🚗','אוֹ|טוֹ'),W('כּוֹבַע','🎩','כּוֹ|בַע')],
+  phrases:L('הַדּוֹב שָׁם,הַסּוֹס בָּא,הַכּוֹכָב שָׁם,הַכּוֹס שָׁם,הַחוֹל שָׁם,הַקּוֹף שָׁם,הַתּוֹף שָׁם,הָאוֹפַנַּיִם שָׁם,הַכּוֹבַע שָׁם,הָרוֹבּוֹט שָׁם,הָאוֹטוֹ בָּא,הַשּׁוֹר שָׁם'),
+  sentences:L('הַסּוֹס בָּא שָׁם,הַדּוֹב שָׁר שִׁיר,אַבָּא שָׁם עַל הַסּוֹס,הַקּוֹף שָׁם עַל הָאוֹפַנַּיִם,הָאוֹטוֹ בָּא שָׁם,הַכּוֹבַע עַל הַסּוֹס')},
+ {id:'e',sample:'אֵ',name:'צֵירֶה',hint:'צירה נשמע "אֵ"',
+  words:[
+   W('בֵּיצָה','🥚','בֵּי|צָה'),W('נֵר','🕯️','נֵ|ר'),W('עֵץ','🌲','עֵ|ץ'),W('אֵשׁ','🔥','אֵ|שׁ'),
+   W('פֵּרוֹת','🍎','פֵּ|רוֹת'),W('שֵׁנָה','😴','שֵׁ|נָה'),W('עֵינַיִם','👀','עֵי|נַ|יִם'),W('כִּסֵּא','🪑','כִּ|סֵּא'),
+   W('תֵּה','☕','תֵּ|ה'),W('לֵיצָן','🤡','לֵי|צָן'),W('לֵב','❤️','לֵ|ב'),W('שֵׁן','🦷','שֵׁ|ן'),
+   W('עֵט','🖊️','עֵ|ט'),W('לֵילָה','🌙','לֵי|לָה'),W('דֵּיסָה','🥣','דֵּי|סָה')],
+  phrases:L('הַנֵּר שָׁם,הָעֵץ שָׁם,הָאֵשׁ שָׁם,הַפֵּרוֹת שָׁם,הַלֵּיצָן שָׁם,הַכִּסֵּא שָׁם,הַתֵּה שָׁם,הַבֵּיצָה שָׁם,הָעֵינַיִם שָׁם,הַלֵּב שָׁם,הַשֵּׁן שָׁם,הָעֵט שָׁם,הַדֵּיסָה שָׁם'),
+  sentences:L('הַבֵּיצָה בַּסַּל,הַפֵּרוֹת בַּסַּל,הַלֵּיצָן בָּא שָׁם,הַנֵּר עַל הַכִּסֵּא,הָעֵץ עַל הַחוֹל,אִמָּא שָׁם עִם הַנֵּר,הָעֵט עַל הַכִּסֵּא')},
+ {id:'s',sample:'אֶ',name:'סֶגּוֹל',hint:'סגול נשמע "אֶ"',
+  words:[
+   W('יֶלֶד','👦','יֶ|לֶד'),W('שֶׁמֶשׁ','☀️','שֶׁ|מֶשׁ'),W('גֶּשֶׁם','🌧️','גֶּ|שֶׁם'),W('פֶּרַח','🌸','פֶּ|רַח'),
+   W('לֶחֶם','🥖','לֶ|חֶם'),W('מֶלַח','🧂','מֶ|לַח'),W('כֶּלֶב','🐶','כֶּ|לֶב'),W('שֶׁלֶג','❄️','שֶׁ|לֶג'),
+   W('קֶשֶׁת','🌈','קֶ|שֶׁת'),W('בֶּגֶד','👕','בֶּ|גֶד'),W('פֶּה','👄','פֶּ|ה'),W('טֶלֶפוֹן','☎️','טֶ|לֶ|פוֹן'),
+   W('רֶגֶל','🦶','רֶ|גֶל'),W('דֶּלֶת','🚪','דֶּ|לֶת'),W('סֵפֶר','📖','סֵ|פֶר')],
+  phrases:L('הַיֶּלֶד שָׁם,הַכֶּלֶב שָׁם,הַפֶּרַח שָׁם,הַשֶּׁמֶשׁ שָׁם,הַגֶּשֶׁם בָּא,הַשֶּׁלֶג שָׁם,הַלֶּחֶם שָׁם,הַקֶּשֶׁת שָׁם,הַמֶּלַח שָׁם,הַבֶּגֶד שָׁם,הַדֶּלֶת שָׁם,הַסֵּפֶר שָׁם'),
+  sentences:L('הַיֶּלֶד בָּא עִם הַכֶּלֶב,הַיֶּלֶד שָׁם עִם הַפֶּרַח,הַגֶּשֶׁם בָּא שָׁם,הַלֶּחֶם בַּסַּל,הַבֶּגֶד בַּסַּל,הַפֶּרַח בַּגֶּשֶׁם,הַסֵּפֶר עַל הַכִּסֵּא')},
+ {id:'u',sample:'אוּ',name:'קֻבּוּץ וְשׁוּרוּק',hint:'קובוץ ושורוק נשמעים "אוּ"',
+  words:[
+   W('כַּדּוּר','⚽','כַּ|דּוּר'),W('עוּגָה','🍰','עוּ|גָה'),W('תּוּת','🍓','תּוּ|ת'),W('קֻבִּיָּה','🎲','קֻ|בִּ|יָּה'),
+   W('חוּט','🧵','חוּ|ט'),W('נוּרָה','💡','נוּ|רָה'),W('דֻּבָּה','🧸','דֻּ|בָּה'),W('רוּחַ','💨','רוּ|חַ'),
+   W('תּוּכִּי','🦜','תּוּ|כִּי'),W('שׁוּעָל','🦊','שׁוּ|עָל'),W('פּוּרִים','🎭','פּוּ|רִים'),W('מוּזִיקָה','🎶','מוּ|זִי|קָה')],
+  phrases:L('הַכַּדּוּר שָׁם,הָעוּגָה שָׁם,הַתּוּת שָׁם,הַחוּט שָׁם,הַדֻּבָּה שָׁם,הַתּוּכִּי שָׁם,הַשּׁוּעָל שָׁם,הָרוּחַ בָּאָה,הַנּוּרָה שָׁם,הַקֻּבִּיָּה שָׁם'),
+  sentences:L('הַדֻּבָּה עַל הַכִּסֵּא,הַכַּדּוּר שָׁם עִם הַיֶּלֶד,הַתּוּת בַּסַּל,הַשּׁוּעָל בָּא שָׁם,הַתּוּכִּי שָׁם עַל הָעֵץ,הָרוּחַ בָּאָה עִם הַגֶּשֶׁם')},
+ {id:'v',sample:'אְ',name:'שְׁוָא',hint:'שווא נשמע קצר ("סְפָרִים") או שותק ("מַלְכָּה")',
+  words:[
+   W('סְפָרִים','📚','סְ|פָ|רִים'),W('כְּלָבִים','🐕','כְּ|לָ|בִים'),W('פְּרָחִים','💐','פְּ|רָ|חִים'),W('גְּמַלִּים','🐫','גְּ|מַ|לִּים'),
+   W('שְׁעוֹן','⏰','שְׁ|עוֹן'),W('תְּמוּנָה','🖼️','תְּ|מוּ|נָה'),W('דְּבוֹרָה','🐝','דְּ|בוֹ|רָה'),
+   W('צְפַרְדֵּעַ','🐸','צְ|פַרְ|דֵּ|עַ'),W('אַרְנָב','🐰','אַרְ|נָב'),W('מַלְכָּה','👑','מַלְ|כָּה'),
+   W('פַּרְפַּר','🦋','פַּרְ|פַּר'),W('יַלְדָּה','👧','יַלְ|דָּה'),W('מַפְתֵּחַ','🔑','מַפְ|תֵּ|חַ'),
+   W('זְאֵב','🐺','זְ|אֵב'),W('צְבִי','🦌','צְ|בִי'),W('עַכְבָּר','🐭','עַכְ|בָּר'),
+   W('כַּרְטִיס','🎫','כַּרְ|טִיס'),W('מַחְשֵׁב','💻','מַחְ|שֵׁב'),W('עַגְבָנִיָּה','🍅','עַגְ|בָ|נִ|יָּה'),W('שְׁאֵלָה','❓','שְׁ|אֵ|לָה')],
+  phrases:L('הַסְּפָרִים שָׁם,הַכְּלָבִים שָׁם,הַפְּרָחִים שָׁם,הַגְּמַלִּים שָׁם,הַשְּׁעוֹן שָׁם,הַדְּבוֹרָה שָׁם,הַמַּלְכָּה שָׁם,הָאַרְנָב שָׁם,הַיַּלְדָּה שָׁם,הַמַּפְתֵּחַ שָׁם,הַזְּאֵב שָׁם,הַשְּׁאֵלָה שָׁם'),
+  sentences:L('הַיַּלְדָּה בָּאָה עִם הָאַרְנָב,הַמַּלְכָּה שָׁם עִם הַמַּפְתֵּחַ,הַפַּרְפַּר עַל הַפֶּרַח,הַדְּבוֹרָה עַל הַפֶּרַח,הַסְּפָרִים עַל הַכִּסֵּא,הַכְּלָבִים בָּאוּ שָׁם')},
+ {id:'h',sample:'אֲ',name:'חֲטָפִים',hint:'חטפים נשמעים קצר כמו פתח, סגול או קמץ',
+  words:[
+   W('חֲתוּל','🐱','חֲ|תוּל'),W('חֲלוֹם','💭','חֲ|לוֹם'),W('חֲנוּת','🏪','חֲ|נוּת'),W('חֲזִיר','🐷','חֲ|זִיר'),
+   W('אֲרִי','🦁','אֲ|רִי'),W('חֲנֻכִּיָּה','🕎','חֲ|נֻ|כִּ|יָּה'),W('נַעֲלַיִם','👟','נַ|עֲ|לַ|יִם'),
+   W('חֲגוֹרָה','🥋','חֲ|גוֹ|רָה'),W('אֲרוּחָה','🍽️','אֲ|רוּ|חָה'),W('מַאֲפֶה','🥐','מַ|אֲ|פֶה'),
+   W('עֲנָנִים','☁️','עֲ|נָ|נִים'),W('עֲגָלָה','🛒','עֲ|גָ|לָה'),W('חֲרָקִים','🐛','חֲ|רָ|קִים'),
+   W('אֲנָנָס','🍍','אֲ|נָ|נָס'),W('חֲצוֹצְרָה','🎺','חֲ|צוֹ|צְ|רָה')],
+  phrases:L('הַחֲתוּל שָׁם,הַחֲזִיר שָׁם,הָאֲרִי שָׁם,הַחֲנוּת שָׁם,הָעֲנָנִים שָׁם,הָעֲגָלָה שָׁם,הַנַּעֲלַיִם שָׁם,הַמַּאֲפֶה שָׁם,הַחֲגוֹרָה שָׁם,הַחֲרָקִים שָׁם,הָאֲנָנָס שָׁם,הַחֲצוֹצְרָה שָׁם'),
+  sentences:L('הַחֲתוּל בָּא עִם הַכֶּלֶב,הָאֲרִי שָׁם עַל הַחוֹל,הָעֲגָלָה בַּחֲנוּת,הַחֲזִיר בָּא שָׁם,אִמָּא בָּאָה עִם הָעֲגָלָה,הַנַּעֲלַיִם בַּחֲנוּת')}
+];
+STAGES.push({id:'m',sample:'★',name:'הַכֹּל בְּיַחַד',hint:'מילים ומשפטים מכל השלבים, בערבוביה',
+  words:STAGES.flatMap(s=>s.words),phrases:STAGES.flatMap(s=>s.phrases),sentences:STAGES.flatMap(s=>s.sentences)});
+const LEVELS=[
+ {k:'h',name:'הֲבָרוֹת',sub:'חלק מהמילה'},
+ {k:'w',name:'מִילִּים',sub:'מילה אחת'},
+ {k:'p',name:'צֵרוּפִים',sub:'שתי מילים'},
+ {k:'s',name:'מִשְׁפָּטִים',sub:'משפט קצר'},
+ {k:'n',name:'בְּלִי תְּמוּנָה',sub:'שומעים וקוראים'}];
+/*END*/
+
+const app=document.getElementById('app');
+const NIQ=/[ְ-ׇ]/;
+/* how a syllable sounds in modern Hebrew: same key = same sound */
+const vowClass=s=>/[ֳֹֺ]/.test(s)?'o':/ִ/.test(s)?'i':/[ֱֵֶ]/.test(s)?'e':/[ֲַָ]/.test(s)?'a':(/ֻ/.test(s)||/וּ/.test(s))?'u':/ְ/.test(s)?'-':'';
+function conClass(p){
+  const m=p.match(/^(.)([ְ-ׇ]*)/),c=m[1],mk=m[2],dag=mk.includes('ּ');
+  if(c==='ת'||c==='ט')return 'T';
+  if(c==='ק')return 'K';
+  if(c==='כ'||c==='ך')return dag?'K':'X';
+  if(c==='ח')return 'X';
+  if(c==='א'||c==='ע')return 'A';
+  if(c==='ס')return 'S';
+  if(c==='ש')return mk.includes('ׂ')?'S':'SH';
+  if(c==='ב')return dag?'B':'V';
+  if(c==='ו')return 'V';
+  if(c==='פ'||c==='ף')return dag?'P':'F';
+  return c;
+}
+function soundKey(p){
+  /* silent helper letters (א ה י ו after the vowel) don't change the sound: בָּא = בָּ, סִי = סִ */
+  const toks=p.match(/[א-ת][ְ-ׇ]*/g)||[];
+  const rest=toks.slice(1).filter(t=>{
+    const b=t[0],m=t.slice(1);
+    if(b==='א'||b==='ה'||b==='י')return m!=='';
+    if(b==='ו')return !(m===''||m==='ֹ'||m==='ּ');
+    return true;
+  }).map(t=>t[0]).join('');
+  return conClass(p)+'|'+vowClass(p)+'|'+rest;
+}
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const stageOf=id=>STAGES.find(s=>s.id===id);
+let save={},seen={};
+try{save=JSON.parse(localStorage.getItem('kriah-progress')||'{}')}catch(e){}
+try{seen=JSON.parse(localStorage.getItem('kriah-seen')||'{}')}catch(e){}
+const persist=()=>{try{localStorage.setItem('kriah-progress',JSON.stringify(save))}catch(e){}};
+const persistSeen=()=>{try{localStorage.setItem('kriah-seen',JSON.stringify(seen))}catch(e){}};
+let album={},meta={streak:0,last:''};
+try{album=JSON.parse(localStorage.getItem('kriah-album')||'{}')}catch(e){}
+try{meta=Object.assign(meta,JSON.parse(localStorage.getItem('kriah-meta')||'{}'))}catch(e){}
+const persistAlbum=()=>{try{localStorage.setItem('kriah-album',JSON.stringify(album))}catch(e){}};
+const persistMeta=()=>{try{localStorage.setItem('kriah-meta',JSON.stringify(meta))}catch(e){}};
+const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dstr(d)};
+const streakNow=()=>(meta.last===dstr(new Date())||meta.last===yesterday())?meta.streak:0;
+function bumpStreak(){
+  const t=dstr(new Date());
+  if(meta.last===t)return;
+  meta.streak=meta.last===yesterday()?meta.streak+1:1;
+  meta.last=t;persistMeta();
+}
+const ALL=STAGES.filter(s=>s.id!=='m').flatMap(s=>s.words);
+const albumCount=()=>ALL.filter(w=>album[w.t]).length;
+const PETS=[
+ {n:0,e:'🥚',say:'הביצה מחכה. אוספים מילים באלבום והיא בוקעת!'},
+ {n:5,e:'🐣',say:'בקעתי! תודה שאתם איתי!'},
+ {n:15,e:'🐥',say:'אני גדל! בואו נקרא עוד.'},
+ {n:35,e:'🦉',say:'אני כבר יודע לקרוא!'},
+ {n:70,e:'🦄',say:'אני קסום! אתם כוכבי קריאה!'}];
+const petOf=c=>[...PETS].reverse().find(p=>c>=p.n);
+const nextPet=c=>PETS.find(p=>p.n>c);
+const starsOf=(s,l)=>(save[s]&&save[s][l])||0;
+const totalStars=()=>Object.values(save).reduce((n,o)=>n+Object.values(o).reduce((a,b)=>a+b,0),0);
+const starRow=n=>`<span class="stars" aria-label="${n} מתוך 3 כוכבים">${[1,2,3].map(i=>i<=n?'<i>★</i>':'<i class="no">★</i>').join('')}</span>`;
+
+/* rotation: each round mixes new items with up to 2 old ones for repetition
+   (a round of 4 = 2 old + 2 new when the child has already met enough items) */
+function pick(list,n,key){
+  const uniq=[...new Map(list.map(x=>[key(x),x])).values()];
+  const cnt=x=>seen[key(x)]||0;
+  const byLeastSeen=a=>a.map(x=>({x,s:cnt(x)+Math.random()*.9})).sort((a,b)=>a.s-b.s).map(o=>o.x);
+  const fresh=shuffle(uniq.filter(x=>cnt(x)===0));
+  const old=byLeastSeen(uniq.filter(x=>cnt(x)>0));
+  const wantOld=Math.min(2,Math.floor(n/2),old.length);
+  const oldPick=shuffle(old.slice(0,Math.max(wantOld,Math.min(old.length,wantOld+3)))).slice(0,wantOld);
+  let r=[...fresh.slice(0,n-oldPick.length),...oldPick];
+  if(r.length<n){
+    const rest=old.filter(x=>!r.includes(x));
+    r=[...r,...rest.slice(0,n-r.length)];
+  }
+  r=shuffle(r);
+  r.forEach(x=>{seen[key(x)]=cnt(x)+1});
+  persistSeen();
+  return r;
+}
+
+/* audio: only when the device has a Hebrew voice */
+let audioOK=false;
+function checkVoices(){
+  try{
+    audioOK=speechSynthesis.getVoices().some(v=>/^(he|iw)/i.test(v.lang));
+    document.documentElement.dataset.audio=audioOK?'1':'0';
+  }catch(e){}
+}
+checkVoices();
+try{speechSynthesis.addEventListener('voiceschanged',checkVoices)}catch(e){}
+function speak(t){
+  if(!audioOK)return;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(t);
+    u.lang='he-IL';u.rate=.7;
+    const v=speechSynthesis.getVoices().find(x=>/^(he|iw)/i.test(x.lang));
+    if(v)u.voice=v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+const speakerIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const speakBtn=(text,cls='')=>`<button class="speak needs-audio ${cls}" data-act="speak" data-say="${text}" aria-label="להקשיב">${speakerIcon}</button>`;
+const partsOf=(w,hl=-1)=>w.p.map((p,i)=>`<span class="pp ${i===hl?'hl':''}" data-act="part" data-say="${p}">${p}</span>`).join('');
+
+/* ---------- home ---------- */
+function home(){
+  run=null;
+  const c=albumCount(),pet=petOf(c),nx=nextPet(c);
+  const pct=nx?Math.round((c-pet.n)/(nx.n-pet.n)*100):100;
+  app.innerHTML=`
+   <div class="top"><h1>קוֹרְאִים בְּכֵיף</h1>
+     <div class="pills"><span class="pill" aria-label="ימים ברצף">🔥 ${streakNow()}</span><span class="pill"><b>★</b> ${totalStars()}</span></div></div>
+   <section class="pet">
+     <button class="pet-e" data-act="pet" aria-label="החבר שלי">${pet.e}</button>
+     <div class="pet-info">
+       <h2>החבר שלי</h2>
+       <p id="petmsg">${pet.say}</p>
+       <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>
+       <p class="small">${nx?'עוד '+(nx.n-c)+' מילים באלבום והחבר גדל!':'הגעתם לסוף. כל הכבוד!'}</p>
+     </div>
+   </section>
+   <button class="album-btn" data-act="album"><span>האלבום שלי</span><b dir="ltr">${c} / ${ALL.length}</b></button>
+   <p class="lead">מילה שקוראים בלי טעות נכנסת לאלבום. בוחרים שלב ומתחילים.</p>
+   ${STAGES.map(s=>`
+    <section class="stage st-${s.id}">
+      <div class="sample" aria-hidden="true">${s.sample}</div>
+      <div class="info"><h2>${s.name}</h2><p>${s.hint}</p></div>
+      <div class="levels">
+        ${LEVELS.map(l=>`<button class="lvl" data-act="start" data-stage="${s.id}" data-level="${l.k}">
+          <span class="ln">${l.name}</span><span class="sub">${l.sub}</span>${starRow(starsOf(s.id,l.k))}</button>`).join('')}
+      </div>
+    </section>`).join('')}`;
+}
+const PETSAY=['שלום חבר!','בואו נקרא יחד!','אני אוהב מילים!','איזה כיף!','עוד מילה אחת?'];
+function onPet(btn){
+  btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop');
+  const m=document.getElementById('petmsg');
+  if(m)m.textContent=PETSAY[Math.floor(Math.random()*PETSAY.length)];
+}
+function albumView(){
+  const c=albumCount();
+  app.innerHTML=`
+   <div class="bar"><button class="back" data-act="home" aria-label="חזרה למפה">→</button><h1 class="alt">האלבום שלי</h1><span class="pill" dir="ltr">${c} / ${ALL.length}</span></div>
+   ${STAGES.filter(s=>s.id!=='m').map(s=>{
+     const got=s.words.filter(w=>album[w.t]).length;
+     return `<section class="asec st-${s.id}"><h2>${s.name}<span dir="ltr">${got} / ${s.words.length}</span></h2>
+       <div class="agrid">${s.words.map(w=>album[w.t]
+         ?`<button class="cell got" data-act="speak" data-say="${w.t}"><span class="ce">${w.e}</span><span class="cw">${w.t}</span></button>`
+         :`<div class="cell"><span class="ce lock">${w.e}</span><span class="cw">?</span></div>`).join('')}</div></section>`}).join('')}`;
+  window.scrollTo(0,0);
+}
+
+/* ---------- run engine ---------- */
+let run=null;
+function syllablePool(stage){return [...new Set(stage.words.flatMap(w=>w.p).filter(p=>NIQ.test(p)))]}
+function sylOptions(pool,target){
+  /* distractors must never sound like the target (פתח/קמץ, צירה/סגול, קובוץ/שורוק, ת/ט, כ/ח, א/ע...) */
+  const tk=soundKey(target);
+  let cands=pool.filter(p=>soundKey(p)!==tk);
+  const shape=p=>p.replace(/[\u05B0-\u05C7]/g,'').length;
+  const sameShape=cands.filter(p=>shape(p)===shape(target));
+  if(sameShape.length>=3)cands=sameShape;
+  const sameL=shuffle(cands.filter(p=>p[0]===target[0]));
+  const sameV=shuffle(cands.filter(p=>vowClass(p)===vowClass(target)));
+  const d=[];
+  for(const p of [sameL[0],sameV[0],...shuffle(cands)]){
+    if(p&&d.length<2&&!d.some(x=>soundKey(x)===soundKey(p)))d.push(p);
+  }
+  return shuffle([target,...d]);
+}
+function wordOptions(stage,w){
+  const fk=x=>soundKey(x.p[0]);
+  let c=stage.words.filter(x=>x.t!==w.t&&fk(x)!==fk(w));
+  const sameLen=c.filter(x=>x.p.length===w.p.length);
+  if(sameLen.length>=2)c=sameLen;
+  const sl=shuffle(c.filter(x=>x.p[0][0]===w.p[0][0]));
+  const d=[];
+  for(const x of [sl[0],...shuffle(c)]){
+    if(x&&d.length<2&&!d.some(y=>y.t===x.t)&&!d.some(y=>fk(y)===fk(x)))d.push(x);
+  }
+  return shuffle([w.t,...d.map(x=>x.t)]);
+}
+function pickIdx(w){
+  const cand=w.p.map((_,i)=>i).filter(i=>NIQ.test(w.p[i]));
+  return cand.length>1&&Math.random()<.4?cand[cand.length-1]:cand[0];
+}
+function makeTasks(stage,lk){
+  const tasks=[];
+  if(lk==='h'){
+    const pool=syllablePool(stage);
+    pick(stage.words,6,w=>w.t).forEach(w=>{
+      const idx=pickIdx(w),target=w.p[idx];
+      tasks.push({type:'syl',w,idx,target,opts:sylOptions(pool,target),done:false,bad:[]});
+    });
+  }else if(lk==='n'){
+    /* hear it, then find it written: no picture to lean on */
+    const pool=syllablePool(stage);
+    pick(stage.words,6,w=>w.t).forEach((w,k)=>{
+      if(k%2===0){
+        tasks.push({type:'hear',kind:'word',w,say:w.t,target:w.t,opts:wordOptions(stage,w),done:false,bad:[]});
+      }else{
+        const target=w.p[pickIdx(w)];
+        tasks.push({type:'hear',kind:'syl',w,say:target,target,opts:sylOptions(pool,target),done:false,bad:[]});
+      }
+    });
+  }else if(lk==='w'){
+    /* learn each word first (hear it in parts, build it), then a memory check at the very end:
+       the child sees the written word again, after the others, and picks its picture */
+    const ws=pick(stage.words,4,w=>w.t);
+    ws.forEach(w=>{
+      tasks.push({type:'ladder',w,step:0});
+      tasks.push({type:'build',w,items:w.p,placed:0,done:false,bank:shuffle(w.p.map((t,i)=>({t,i})))});
+    });
+    shuffle(ws).forEach(w=>tasks.push({type:'pick',w,done:false,bad:[],opts:null}));
+  }else{
+    const list=lk==='p'?stage.phrases:stage.sentences;
+    pick(list,lk==='p'?4:3,x=>x).forEach(txt=>{
+      const ws=txt.split(' ');
+      tasks.push({type:'read',txt,ws,hit:[]});
+      if(audioOK)tasks.push({type:'order',txt,items:ws,placed:0,done:false,bank:shuffle(ws.map((t,i)=>({t,i})))});
+    });
+  }
+  return tasks;
+}
+function start(sid,lk){
+  const stage=stageOf(sid);
+  if(lk==='n'&&!audioOK){
+    app.innerHTML=`
+     <div class="bar st-${sid}"><button class="back" data-act="home" aria-label="חזרה למפה">→</button><div class="dots"></div></div>
+     <main class="card st-${sid}">
+       <h2>צריך קול</h2>
+       <p class="say">בשלב הזה שומעים ואז קוראים. כדי לשחק צריך מכשיר עם קול בעברית, למשל טלפון או טאבלט.</p>
+       <button class="btn ghost" data-act="home">חזרה</button>
+     </main>`;
+    return;
+  }
+  run={sid,lk,stage,tasks:makeTasks(stage,lk),i:0,mistakes:0,wm:{}};
+  show();
+}
+function chrome(inner){
+  app.innerHTML=`
+   <div class="bar st-${run.sid}">
+     <button class="back" data-act="home" aria-label="חזרה למפה">→</button>
+     <div class="dots" aria-hidden="true">${run.tasks.map((_,k)=>`<span class="${k<run.i?'done':k===run.i?'now':''}"></span>`).join('')}</div>
+   </div>
+   <main class="card st-${run.sid}">${inner}</main>`;
+}
+const miss=w=>{run.mistakes++;if(w)run.wm[w.t]=(run.wm[w.t]||0)+1};
+function next(){
+  run.i++;
+  if(run.i>=run.tasks.length)finish();else show();
+}
+function show(){
+  const t=run.tasks[run.i];
+  ({ladder:vLadder,build:vBuild,order:vBuild,pick:vPick,read:vRead,syl:vSyl,hear:vHear})[t.type](t);
+}
+
+/* learn a word part by part: א -> בא -> אבא. Every part can be tapped to hear it. */
+function vLadder(t){
+  const n=t.w.p.length,last=t.step>=n;
+  const body=last
+    ? `<div class="pic pop">${t.w.e}</div><div class="read merged pop">${t.w.t}</div>
+       <div class="parts">${t.w.p.map(p=>`<button class="chip sm" data-act="part" data-say="${p}">${p}</button>`).join('')}</div>`
+    : `<div class="parts">${t.w.p.map((p,i)=>`<button class="chip ${i===t.step?'on':'off'}" data-act="part" data-say="${p}">${p}</button>`).join('')}</div>`;
+  chrome(`
+    <p class="say">${last?'ככה קוראים את כל המילה!':'קוראים חלק אחד בכל פעם'}</p>
+    ${body}
+    <p class="say audio-only">אפשר ללחוץ על כל חלק ולשמוע אותו</p>
+    <div class="row">
+      ${speakBtn(last?t.w.t:t.w.p[t.step])}
+      <button class="btn" data-act="ladder-next">${last?'הבנתי ←':'הבא ←'}</button>
+    </div>`);
+  speak(last?t.w.t:t.w.p[t.step]);
+}
+
+/* build a word from syllables, or a sentence from words */
+function vBuild(t){
+  const isOrder=t.type==='order';
+  chrome(`
+    <p class="say">${isOrder?'מקשיבים ומסדרים את המילים':'מרכיבים את המילה לפי הסדר'}</p>
+    ${isOrder?`<div class="row">${speakBtn(t.txt)}</div>`:`<div class="pic">${t.w.e}</div>`}
+    <div class="slots" id="slots">${t.items.map((x,k)=>k<t.placed
+        ?`<button class="slot full pop" data-act="part" data-say="${x}">${x}</button>`
+        :`<span class="slot"></span>`).join('')}</div>
+    <p class="cheer" id="msg"></p>
+    <div class="bank" id="bank">${t.bank.map(b=>`<button class="tile" data-act="tile" data-i="${b.i}" ${t.used&&t.used.includes(b.i)?'disabled':''}>${b.t}</button>`).join('')}</div>
+    <div class="row" id="after"></div>`);
+  if(isOrder&&!t.placed)speak(t.txt);
+  if(t.done)buildDone(t);
+}
+function buildDone(t){
+  const isOrder=t.type==='order';
+  document.getElementById('msg').textContent='כל הכבוד!';
+  document.getElementById('after').innerHTML=`<button class="btn" data-act="next">הבא ←</button>`;
+}
+function onTile(btn){
+  const t=run.tasks[run.i];
+  if(t.done)return;
+  const text=btn.textContent;
+  if(text===t.items[t.placed]){
+    t.used=(t.used||[]);t.used.push(+btn.dataset.i);
+    t.placed++;
+    if(t.placed===t.items.length)t.done=true;
+    vBuild(t);
+    speak(text);
+    /* the pressed part is heard first; the whole word follows a moment later */
+    if(t.done)setTimeout(()=>{if(run&&run.tasks[run.i]===t)speak(t.type==='order'?t.txt:t.w.t)},1300);
+  }else{
+    speak(text);
+    miss(t.w);
+    btn.classList.remove('shake');void btn.offsetWidth;btn.classList.add('shake');
+    const m=document.getElementById('msg');m.textContent='כמעט! נסו שוב';m.className='cheer nudge';
+  }
+}
+
+/* read a picture-matched word (parts are tappable) */
+function vPick(t){
+  if(!t.opts){
+    const others=shuffle(run.stage.words.filter(x=>x.e!==t.w.e)).slice(0,2);
+    t.opts=shuffle([t.w,...others]).map(x=>x.e);
+  }
+  chrome(`
+    <p class="say">מי זוכר? מה כתוב כאן?</p>
+    <div class="read">${partsOf(t.w)}</div>
+    <div class="opts">${t.opts.map(e=>`<button class="opt ${t.bad.includes(e)?'bad':''} ${t.done&&e===t.w.e?'good':''}" data-act="opt" data-e="${e}" ${t.done?'disabled':''}>${e}</button>`).join('')}</div>
+    <p class="cheer" id="msg">${t.done?'כל הכבוד!':''}</p>
+    <div class="row">${speakBtn(t.w.t)}${t.done?'<button class="btn" data-act="next">הבא ←</button>':''}</div>`);
+}
+function onOpt(btn){
+  const t=run.tasks[run.i];
+  if(t.done)return;
+  const e=btn.dataset.e;
+  if(e===t.w.e){t.done=true;vPick(t);speak(t.w.t)}
+  else{
+    miss(t.w);t.bad.push(e);
+    btn.classList.add('shake');
+    setTimeout(()=>vPick(t),300);
+  }
+}
+
+/* single-syllable practice: the picture gives the sound, the child finds the written syllable */
+function vSyl(t){
+  chrome(`
+    <p class="say">${t.idx===0?'איך מתחילה המילה?':'איך נגמרת המילה?'}</p>
+    <div class="pic">${t.w.e}</div>
+    ${t.done?`<div class="read sm pop">${partsOf(t.w,t.idx)}</div>`:''}
+    <div class="opts">${t.opts.map(s=>`<button class="opt syl ${t.bad.includes(s)?'bad':''} ${t.done&&s===t.target?'good':''}" data-act="syl" data-s="${s}" ${t.done?'disabled':''}>${s}</button>`).join('')}</div>
+    <p class="cheer" id="msg">${t.done?'כל הכבוד!':''}</p>
+    <div class="row">${speakBtn(t.w.t)}${t.done?'<button class="btn" data-act="next">הבא ←</button>':''}</div>`);
+}
+function onSyl(btn){
+  const t=run.tasks[run.i];
+  if(t.done)return;
+  const s=btn.dataset.s;
+  speak(s);
+  if(s===t.target){t.done=true;vSyl(t)}
+  else{
+    miss(t.w);t.bad.push(s);
+    btn.classList.add('shake');
+    setTimeout(()=>vSyl(t),300);
+  }
+}
+
+/* hear a syllable or word, then find it written. No picture until the answer is right. */
+function vHear(t){
+  chrome(`
+    <p class="say">${t.kind==='word'?'שומעים מילה. איזו מילה זו?':'שומעים הברה. איזו הברה זו?'}</p>
+    <button class="speak big" data-act="speak" data-say="${t.say}" aria-label="להקשיב">${speakerIcon}</button>
+    ${t.done?`<div class="pic pop">${t.w.e}</div>`:''}
+    <div class="opts ${t.kind==='word'?'one':''}">${t.opts.map(o=>`<button class="opt ${t.kind==='word'?'wd':'syl'} ${t.bad.includes(o)?'bad':''} ${t.done&&o===t.target?'good':''}" data-act="hear" data-s="${o}" ${t.done?'disabled':''}>${o}</button>`).join('')}</div>
+    <p class="cheer" id="msg">${t.done?'כל הכבוד!':''}</p>
+    <div class="row">${t.done?'<button class="btn" data-act="next">הבא ←</button>':''}</div>`);
+  if(!t.done&&!t.spoke){t.spoke=true;speak(t.say)}
+}
+function onHear(btn){
+  const t=run.tasks[run.i];
+  if(t.done)return;
+  const o=btn.dataset.s;
+  speak(o);
+  if(o===t.target){t.done=true;vHear(t)}
+  else{
+    miss(t.w);t.bad.push(o);
+    btn.classList.add('shake');
+    setTimeout(()=>vHear(t),300);
+  }
+}
+
+/* read a phrase or sentence word by word */
+function vRead(t){
+  chrome(`
+    <p class="say">קוראים בקול, מילה אחרי מילה</p>
+    <div class="words">${t.ws.map((w,k)=>`<button class="wtile ${t.hit.includes(k)?'hit':''}" data-act="word" data-k="${k}">${w}</button>`).join('')}</div>
+    <div class="row">
+      ${speakBtn(t.txt)}
+      <button class="btn" data-act="next">קראתי! ←</button>
+    </div>
+    <p class="say">${audioOK?'אפשר ללחוץ על מילה ולשמוע אותה':'אפשר לבקש ממבוגר להקשיב'}</p>`);
+}
+function onWord(btn){
+  const t=run.tasks[run.i];
+  const k=+btn.dataset.k;
+  if(!t.hit.includes(k))t.hit.push(k);
+  btn.classList.add('hit','pop');
+  speak(t.ws[k]);
+}
+
+/* ---------- finish ---------- */
+function finish(){
+  const m=run.mistakes;
+  const stars=m===0?3:m<=3?2:1;
+  save[run.sid]=save[run.sid]||{};
+  save[run.sid][run.lk]=Math.max(starsOf(run.sid,run.lk),stars);
+  persist();
+  bumpStreak();
+  /* a word joins the album when its tasks were finished without a single mistake */
+  const petBefore=petOf(albumCount());
+  const touched=[...new Map(run.tasks.filter(t=>t.w).map(t=>[t.w.t,t.w])).values()];
+  const got=touched.filter(w=>!(run.wm[w.t]>0)&&!album[w.t]);
+  got.forEach(w=>{album[w.t]=1});
+  if(got.length)persistAlbum();
+  const petAfter=petOf(albumCount());
+  const grew=petAfter.e!==petBefore.e;
+  const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="%c" d="M12 2.8l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.4l-5.8 3.2 1.2-6.5L2.6 9.6l6.5-.8z"/></svg>';
+  app.innerHTML=`
+   <div class="bar st-${run.sid}"><button class="back" data-act="home" aria-label="חזרה למפה">→</button><div class="dots"></div></div>
+   <main class="card st-${run.sid}">
+     <h2>${stars===3?'מושלם!':stars===2?'כל הכבוד!':'יפה מאוד, ממשיכים!'}</h2>
+     <div class="big-stars">${[1,2,3].map(i=>star.replace('%c',i<=stars?'on':'off')).join('')}</div>
+     <p class="say">${m===0?'בלי אף טעות':'היו '+m+' טעויות בדרך, וזה בסדר גמור'}</p>
+     ${got.length?`<p class="say">מדבקות חדשות באלבום!</p>
+       <div class="stickers">${got.map((w,i)=>`<span class="stk pop" style="animation-delay:${i*.12}s" aria-label="${w.t}">${w.e}</span>`).join('')}</div>`:''}
+     ${grew?`<div class="grow pop"><span>${petAfter.e}</span><p>החבר שלי גדל!</p></div>`:''}
+     <div class="row">
+       <button class="btn" data-act="start" data-stage="${run.sid}" data-level="${run.lk}">עוד פעם</button>
+       <button class="btn ghost" data-act="home">למפה</button>
+     </div>
+   </main>`;
+  confetti();
+}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const box=document.createElement('div');box.className='confetti';
+  const cols=['#FFC83D','#2FC4A0','#FF7092','#5B8CFF'];
+  for(let i=0;i<44;i++){
+    const p=document.createElement('i');
+    p.style.left=Math.random()*100+'%';
+    p.style.background=cols[i%4];
+    p.style.animationDuration=(1.6+Math.random()*1.6)+'s';
+    p.style.animationDelay=(Math.random()*.5)+'s';
+    box.appendChild(p);
+  }
+  document.body.appendChild(box);
+  setTimeout(()=>box.remove(),4200);
+}
+
+/* ---------- events ---------- */
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');
+  if(!b)return;
+  const a=b.dataset.act;
+  if(a==='home'){try{speechSynthesis.cancel()}catch(_){};home()}
+  else if(a==='start')start(b.dataset.stage,b.dataset.level);
+  else if(a==='speak'||a==='part')speak(b.dataset.say);
+  else if(a==='ladder-next'){const t=run.tasks[run.i];if(t.step>=t.w.p.length)next();else{t.step++;vLadder(t)}}
+  else if(a==='tile')onTile(b);
+  else if(a==='opt')onOpt(b);
+  else if(a==='syl')onSyl(b);
+  else if(a==='hear')onHear(b);
+  else if(a==='album')albumView();
+  else if(a==='pet')onPet(b);
+  else if(a==='word')onWord(b);
+  else if(a==='next')next();
+});
+home();
+</script>
+
+</body></html>
